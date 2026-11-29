@@ -21,6 +21,7 @@ Shaders para **OBS Studio** inspirados en los efectos de las series de televisi�
 | `dimension.shader` | La fuente pierde el color y flota en un vacío en blanco y negro con estrellas y una espiral hipnótica; se aleja dando tumbos en 3D y se rompe como un vidrio. Al revés sirve como entrada. |
 | `teletransportador.shader` | La fuente se llena de destellos que titilan, se ilumina con el color del rayo y se disuelve en franjas verticales hasta que solo quedan las chispas con su silueta. Al revés sirve como entrada. |
 | `emblema.shader` | **Transición** tipo stinger: la escena se acerca y gira cada vez más rápido con desenfoque circular, cambia a la escena nueva en pleno giro y frena; una silueta (murciélago, estrella o tu PNG) se acerca a la cámara sin girar. |
+| `k2i-voicebox.shader` | Caja de voz de auto parlante de los 80: tres columnas de LEDs que suben y bajan con la voz, con resplandor, scanlines, curvatura CRT e indicadores NORMAL / AUTO / PURSUIT. |
 
 ## Instalación
 
@@ -147,6 +148,27 @@ Para regresar a los valores estándar, carga `retro-control.lua` (**Herramientas
 
 No incluye ningún logotipo: si usas uno, asegúrate de tener derecho a usarlo.
 
+### Sonido
+
+Los shaders no tienen audio. `sounds/emblema-metales.wav` es una cortinilla de metales de 2 s (glissando de trombón y escalas cromáticas de trompeta) hecha para esta transición, y `sounds/emblema-1500.wav` dura 1.5 s. Para que suene sola al cambiar de escena, agrégala a un soundboard o reproductor que pueda dispararse con una transición, como el plugin [Soundboard](https://github.com/cg2121/obs-soundboard). Para otra duración, genérala con `python tools/make_sting.py sounds/emblema-1200.wav --seconds 1.2` (necesita numpy).
+
+## Caja de voz (`k2i-voicebox.shader`)
+
+Aplícalo como filtro a cualquier fuente, por ejemplo una **Fuente de color** del tamaño que quieras. Con *Opacidad del panel oscuro* en 100 % tapa la fuente con el panel negro; más abajo, la fuente se ve detrás de los LEDs.
+
+Por defecto simula una voz sola (*Simular voz*). Para que siga tu micrófono, apaga *Simular voz* y mueve *Nivel de audio* con el filtro **Audio Move** del plugin [Move](https://github.com/exeldro/obs-move-transition): elige tu micrófono como fuente de audio y este filtro y su parámetro *Nivel de audio* como destino.
+
+| Parámetro | Efecto |
+|---|---|
+| Simular voz / Velocidad de simulación | Una voz de demostración con sílabas y pausas, y qué tan rápido habla |
+| Nivel de audio | Altura de los LEDs (0–1) cuando no se simula la voz |
+| Mostrar indicadores / Modo activo | Los botones NORMAL, AUTO y PURSUIT, y cuál está encendido (0 = ninguno) |
+| Color de LEDs | Rojo por defecto; ámbar para la otra versión |
+| Escala | Tamaño de la caja dentro de la fuente |
+| Brillo / Bloom | Qué tanto resplandor sale de los LEDs encendidos |
+| Intensidad de Scanlines / Curvatura CRT | Aspecto de pantalla de tubo |
+| Opacidad del panel oscuro | Qué tanto tapa el panel a la fuente (0 = solo los LEDs encima de la fuente) |
+
 No está afiliado ni respaldado por ninguna serie, estudio o franquicia.
 
 ---
@@ -170,12 +192,15 @@ English versions, with English labels and comments, are in the [`en/`](en) folde
 | `en/dimension.shader` | Your source loses its color and floats in a black-and-white void with stars and a hypnotic spiral, tumbles away in 3D and shatters like glass. Reverse it (*Appear from the dimension*) for an entrance. Works with `retro-control.lua`. |
 | `en/teleporter.shader` | Your source fills with twinkling sparkles, glows in the beam color and dissolves in vertical stripes until only the sparkles remain in its shape. Reverse it (*Materialize*) for an entrance. Needs a source with transparency. Works with `retro-control.lua`. |
 | `en/emblem.shader` | Stinger-style scene **transition**: the scene zooms in and spins faster and faster with radial motion blur, cuts to the next scene at full speed and slows down, while a non-spinning silhouette (bat, star or your own square PNG) rushes toward the camera. |
+| `en/k2i-voicebox.shader` | 80s talking-car voice box: three LED columns that bounce with the voice, with glow, scanlines, CRT curvature and NORMAL / AUTO / PURSUIT indicators. It simulates a voice by default; to follow your mic, turn off *Simulate voice* and drive *Audio level* with the **Audio Move** filter from [Move](https://github.com/exeldro/obs-move-transition). |
 
-The Spanish originals (`tunel`, `dimension`, `teletransportador`, `emblema`) are in the root; the code is the same.
+The Spanish originals (`tunel`, `dimension`, `teletransportador`, `emblema`, `k2i-voicebox`) are in the root; the code is the same.
 
 Add the filter with **User-defined shader → Load shader text from file**. The effect looks best on a source with transparency (background removal, chroma key or PNG).
 
 `emblem.shader` is a transition: add it under **Scene Transitions → + → User-defined shader**, load the file and set 1–2 s. No logos are included; only use one you have the rights to.
+
+Shaders have no audio. `sounds/emblema-metales.wav` is a 2 s brass sting (trombone glissando and trumpet chromatic runs) made for the emblem transition (`sounds/emblema-1500.wav` lasts 1.5 s); play it with a soundboard that can be triggered by a transition. `python tools/make_sting.py out.wav --seconds 1.2` makes it any length (needs numpy).
 
 To play the tunnel, dimension or teleporter once with a hotkey, load `en/retro-control.lua` (**Tools → Scripts**), pick the filter and press *Play*, or bind *Play effect (obs-retro-tv)* under **Settings → Hotkeys**. The script also has a button to restore the emblem transition to its standard values.
 

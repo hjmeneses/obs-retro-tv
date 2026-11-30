@@ -171,6 +171,12 @@ Por defecto simula una voz sola (*Simular voz*). Para que siga tu micrófono, ap
 
 No está afiliado ni respaldado por ninguna serie, estudio o franquicia.
 
+## macOS y Linux
+
+En macOS y Linux, OBS dibuja con OpenGL en lugar de Direct3D, y obs-shaderfilter traduce cada shader a GLSL al cargarlo. Algunas cosas que Direct3D acepta fallan en esa traducción, por ejemplo conversiones al estilo de C como `(float)x` o `pow` de un vector con un exponente que no es vector.
+
+Por eso cada shader de este repo se revisó sin abrir OBS por los dos caminos: con el mismo analizador de efectos de libobs y la misma traducción a GLSL que hace OBS, compilando el resultado con glslang (el compilador de referencia de OpenGL), y con el compilador de Direct3D de Microsoft. Todos compilan en los dos. Todavía no se han probado en una Mac o en Linux de verdad; si algo se ve distinto ahí, abre un issue.
+
 ---
 
 ## English
@@ -205,6 +211,12 @@ Shaders have no audio. `sounds/emblema-metales.wav` is a 2 s brass sting (trombo
 To play the tunnel, dimension or teleporter once with a hotkey, load `en/retro-control.lua` (**Tools → Scripts**), pick the filter and press *Play*, or bind *Play effect (obs-retro-tv)* under **Settings → Hotkeys**. The script also has a button to restore the emblem transition to its standard values.
 
 Not affiliated with or endorsed by any series, studio or franchise.
+
+### macOS and Linux
+
+On macOS and Linux, OBS draws with OpenGL instead of Direct3D, and obs-shaderfilter translates each shader to GLSL when it loads it. Some things Direct3D accepts fail in that translation, such as C-style casts like `(float)x` or `pow` of a vector with a non-vector exponent.
+
+So every shader in this repo was checked without opening OBS, both ways: with the same libobs effect parser and the same GLSL translation OBS performs, compiling the result with glslang (the OpenGL reference compiler), and with Microsoft's Direct3D compiler. They all compile on both. They haven't been tried on a real Mac or Linux machine yet; if something looks different there, please open an issue.
 
 ## License
 
